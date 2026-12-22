@@ -1,0 +1,1040 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #667085;
+  --line: #e3e7ee;
+  --accent: #2f6fed;
+  --accent-soft: #e8effd;
+  --ok: #15803d;
+  --ok-soft: #e7f6ec;
+  --warn: #b45309;
+  --warn-soft: #fdf3e3;
+  --err: #b91c1c;
+  --err-soft: #fdeaea;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --radius: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --panel: #171b23;
+    --ink: #e4e7ec;
+    --muted: #98a2b3;
+    --line: #272d39;
+    --accent: #6ea0ff;
+    --accent-soft: #1c2740;
+    --ok: #4ade80;
+    --ok-soft: #12271a;
+    --warn: #fbbf24;
+    --warn-soft: #2a2110;
+    --err: #f87171;
+    --err-soft: #2d1515;
+    --code-bg: #0a0d14;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.55 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+input,
+select,
+textarea {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 8px;
+  max-width: 100%;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.mono,
+code,
+pre {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 12px;
+}
+
+/* ── 顶栏 ── */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.brand strong {
+  font-size: 16px;
+}
+.brand .muted {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+.tabs button {
+  background: transparent;
+  border: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.tabs button:hover {
+  background: var(--bg);
+}
+.tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.design-bar {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.design-bar .design-acts {
+  display: inline-flex;
+  gap: 8px;
+}
+/* 只在窄屏出现的元素：设计的“⋯”菜单、底部导航栏、阶段折叠按钮、折叠时的类型文字、“全部折叠”。
+   各档窄屏规则在文件末尾 */
+.design-menu,
+.dock-tabs,
+.phase .fold,
+.phase .ptype-label,
+.narrow-only,
+.issues-toggle {
+  display: none;
+}
+/* 宽屏时停靠栏只是一层包装（状态条照旧吸底）；竖屏下它把状态条和底部页签拢成一条吸底的停靠栏 */
+.dock {
+  display: contents;
+}
+/* 一行里有几组“标签 + 控件”时，每组包在 .pair 里：窄屏换行以组为单位，标签不会和自己的控件分家。宽屏下它只是包装 */
+.pair {
+  display: contents;
+}
+/* 流程条：箭头跟着它后面的节点（.step）。宽屏下各组拆开平铺，和不用分组时一样 */
+.flow .step {
+  display: contents;
+}
+/* “⋯”菜单：顶栏放不下并排按钮时用 */
+.design-menu > summary {
+  list-style: none;
+}
+.design-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.design-menu .menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.design-menu .menu button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.design-menu .menu button:hover {
+  background: var(--bg);
+}
+.design-menu .menu button.danger {
+  color: var(--err);
+}
+
+/* ── 按钮 ── */
+.btn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: var(--accent);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.danger {
+  color: var(--err);
+  border-color: var(--err);
+}
+.btn.icon {
+  padding: 4px 9px;
+  line-height: 1;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── 布局 ── */
+main {
+  padding: 16px 18px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.card > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.card > header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.card > header .spacer {
+  margin-left: auto;
+}
+/* 卡片头右侧的一组操作（胶囊 + 按钮）：靠右，换行时整组一起走 */
+.card > header .acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.phase > header .ptitle {
+  min-width: 220px;
+  flex: 1;
+}
+.card.flash {
+  animation: flash 1.2s ease-out;
+}
+@keyframes flash {
+  from {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  flex-wrap: wrap;
+}
+.row > label {
+  min-width: 76px;
+  color: var(--muted);
+}
+.row > input,
+.row > select {
+  flex: 1 1 120px;
+}
+.row > textarea {
+  flex: 1 1 100%;
+}
+.stack > * + * {
+  margin-top: 6px;
+}
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.pill.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: transparent;
+}
+.pill.err {
+  background: var(--err-soft);
+  color: var(--err);
+  border-color: transparent;
+}
+.pill.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: transparent;
+}
+.pill.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+/* ── 流程条 ── */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 2px;
+}
+.flow .node {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.flow .node:hover {
+  border-color: var(--accent);
+}
+.flow .node .t {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.flow .node .b {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.flow .node[data-type="fanout"] {
+  border-left-color: #0e9f6e;
+}
+.flow .node[data-type="loop"] {
+  border-left-color: #d97706;
+}
+.flow .node[data-type="gate"] {
+  border-left-color: #6b7280;
+}
+.flow .node[data-type="external"] {
+  border-left-color: #8b5cf6;
+}
+.notice {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.flow .arrow {
+  align-self: center;
+  color: var(--muted);
+}
+
+/* ── 字段编辑 ── */
+.field-row {
+  display: grid;
+  grid-template-columns: 150px 130px 1fr 32px;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0;
+}
+.field-row .subfields {
+  grid-column: 1 / -1;
+  margin-left: 22px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.refs .chip {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  cursor: pointer;
+}
+.refs .chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── 表格 ── */
+table.list {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.list th,
+table.list td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.list th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+table.list td.acts {
+  white-space: nowrap;
+}
+/* 宽屏下被挤窄的列：一行省略号 + 悬停看全文，别一个字一行地折（窄屏卡片式里恢复换行）。
+   max-width 是列的最小宽度上限：nowrap 内容在自动表格布局里会把列撑到整行宽，没有它表格会溢出容器 */
+table.list td.ellip .v {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+/* 运行页“已保存的工作流”：6 列宽表格单独全宽显示、固定列宽，描述列吃剩余宽度。
+   固定布局 + 省略号，它再窄也不会把别的列挤没；≤1000px 时表格转成卡片，table-layout 不起作用 */
+.wf-runs table.list.stack {
+  table-layout: fixed;
+}
+.wf-runs table.list.stack th:nth-child(1) {
+  width: 130px; /* 名字 */
+}
+.wf-runs table.list.stack th:nth-child(2) {
+  width: 56px; /* 范围 */
+}
+.wf-runs table.list.stack th:nth-child(4) {
+  width: 110px; /* 参数 */
+}
+.wf-runs table.list.stack th:nth-child(5) {
+  width: 140px; /* 修改时间 */
+}
+.wf-runs table.list.stack th:nth-child(6) {
+  width: 226px; /* 操作：三个按钮 */
+}
+.wf-runs table.list.stack td .v {
+  overflow: hidden;
+}
+.wf-runs table.list.stack td.ellip .v {
+  max-width: 100%;
+}
+
+/* ── 状态栏 ── */
+#status {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding: 8px 18px;
+  font-size: 13px;
+}
+#status .inner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+#status .head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#status .issues {
+  margin: 0;
+  padding: 0 0 0 18px;
+  max-height: 96px;
+  overflow: auto;
+}
+#status .issues li[data-phase] {
+  cursor: pointer;
+}
+#status .issues li[data-phase]:hover {
+  color: var(--accent);
+}
+#status .issues .e {
+  color: var(--err);
+}
+#status .issues .b {
+  color: var(--warn);
+}
+#status .issues .w {
+  color: var(--muted);
+}
+
+/* ── 代码 ── */
+pre.code {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow: auto;
+  max-height: 70vh;
+  font-size: 12.5px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+pre.code .cmt {
+  color: #7d8ca3;
+}
+pre.code .meta {
+  color: #fbbf24;
+}
+
+/* ── 弹层 ── */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  width: min(560px, 92vw);
+  max-height: 86vh; /* 参数多或屏幕矮时在弹窗里滚动 */
+  overflow: auto;
+  background: var(--panel);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+dialog h3 {
+  margin: 0 0 10px;
+}
+#toast {
+  position: fixed;
+  right: 18px;
+  bottom: 56px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#toast .t {
+  background: var(--ink);
+  color: var(--panel);
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: fade 3.5s forwards;
+}
+#toast .t.err {
+  background: var(--err);
+  color: #fff;
+}
+@keyframes fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.fatal {
+  padding: 40px;
+  color: var(--err);
+}
+details.args summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.callout {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.callout code {
+  background: var(--panel);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ── 窄屏 / 竖屏 ──
+   各档，各管各的；更宽的屏幕用上面的默认规则，布局不变。
+   ≤ 1100px  工作区路径先收进悬停提示，顶栏保持一行
+   ≤ 1000px  双栏改单列；宽表格改成逐条卡片
+   ≤ 860px   顶栏收紧、流程条换行、阶段卡片可以折叠
+   ≤ 760px   竖屏（窄而高的面板）：页签挪到底部、和状态条组成停靠栏，流程条改成纵向，顶栏只留一行 */
+@media (max-width: 1100px) {
+  /* 工作区路径挺长，先于其他收缩项隐藏，861~1100 的窗口里顶栏才能保持一行 */
+  .brand .muted {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  /* minmax(0, …)：脚本预览这类内容很长的栏目不能把栅格轨道撑宽——用 1fr 时窄窗口里整页会横向溢出 */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* 很长的路径、标识在该断的地方断开，别把页面撑宽 */
+  main,
+  #status,
+  dialog {
+    overflow-wrap: anywhere;
+  }
+
+  /* 宽表格 → 逐条卡片：每格一行，data-label 显示在值的前面 */
+  table.list.stack {
+    display: block;
+  }
+  table.list.stack thead {
+    display: none;
+  }
+  table.list.stack tbody {
+    display: block;
+  }
+  table.list.stack tr {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  table.list.stack td {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr); /* 标签列要放得下「运行编号 / 备注」8 个字 */
+    gap: 10px;
+    padding: 3px 0;
+    border: 0;
+  }
+  table.list.stack td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  /* 队列项：工作流名和状态排到最前 */
+  table.list.stack td.c-name {
+    order: -3;
+  }
+  table.list.stack td.c-status {
+    order: -2;
+  }
+  table.list.stack td.c-id {
+    order: -1;
+  }
+  /* 操作按钮独占一行（不排栅格：没有标签时内容会落进标签列）；没有操作的格子（已结束的队列项）不占位 */
+  table.list.stack td.acts {
+    display: block;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  table.list.stack td.acts::before,
+  table.list.stack td.acts:empty {
+    display: none;
+  }
+  table.list.stack td.acts .v {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  table.list td.mono {
+    overflow-wrap: anywhere;
+  }
+  /* 卡片式里恢复换行：一行省略号只属于宽屏的表格 */
+  table.list.stack td.ellip .v {
+    white-space: normal;
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  /* 顶栏：设计的三个操作收进“⋯”菜单，争取一行放下 */
+  .top {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .design-bar .design-acts {
+    display: none;
+  }
+  .design-menu {
+    display: block;
+    position: relative;
+  }
+  .design-menu > summary {
+    display: inline-flex;
+    align-items: center;
+  }
+  main {
+    padding: 12px 12px 20px;
+  }
+  .row > input,
+  .row > select {
+    min-width: 0;
+  }
+  /* 一行里的几组“标签 + 控件”：换行以组为单位；.grow 的组平分一行的剩余宽度 */
+  .pair {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+  .pair.grow {
+    flex: 1 1 200px;
+  }
+  .pair > label {
+    min-width: 76px;
+    color: var(--muted);
+  }
+  .pair > input,
+  .pair > select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* 流程条：放不下就换行，不横向滚动 */
+  .flow {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .flow .step {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  /* 阶段卡片：折叠后只留一行头 */
+  .phase .fold,
+  .phase.folded .ptype-label,
+  .btn.narrow-only {
+    display: inline-block;
+  }
+  .phase.folded > header .ptype {
+    display: none;
+  }
+  .phase.folded > header {
+    margin-bottom: 0;
+  }
+  .phase.folded > header ~ * {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  /* 页面竖着排：顶栏、正文、停靠栏。正文撑满剩余高度，停靠栏贴底 */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  main {
+    flex: 1 0 auto;
+    padding: 10px 10px 14px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .btn {
+    min-height: 36px;
+  }
+  .btn.icon {
+    min-width: 34px;
+    padding: 6px 8px;
+  }
+
+  /* 顶栏只留一行：品牌名、设计选择器、保存状态、“⋯” */
+  .top {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .brand strong {
+    white-space: nowrap;
+  }
+  #tabs {
+    display: none;
+  }
+  .design-bar {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  #designPick {
+    flex: 1 1 0;
+    min-width: 72px;
+    width: auto;
+  }
+
+  /* 停靠栏：状态条在上（只占一行，问题清单点“详情”展开），页签在下 */
+  .dock {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+  }
+  #status {
+    position: static;
+    border-top: 0;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  #status .inner {
+    display: block;
+  }
+  #status .head {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  #status .issues-toggle {
+    display: inline-block;
+    margin-left: auto;
+    cursor: pointer;
+  }
+  #status:not(.open) .issues {
+    display: none;
+  }
+  #status .issues {
+    max-height: 36vh;
+    padding-top: 6px;
+  }
+  .dock-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 0 8px 8px;
+  }
+  .dock-tabs button {
+    flex: 1 1 0;
+    padding: 10px 0;
+  }
+
+  /* 流程条：纵向，箭头朝下 */
+  .flow {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 2px 0;
+  }
+  .flow .step {
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow .node {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .flow .node .t {
+    flex: 1 1 auto;
+  }
+  .flow .node .b {
+    flex: 0 1 auto;
+    white-space: normal;
+    text-align: right;
+  }
+  .flow .arrow {
+    align-self: center;
+    line-height: 1;
+    padding: 2px 0;
+    transform: rotate(90deg);
+  }
+
+  /* 阶段卡片头改成两行栅格：第一行是折叠钮、序号、类型、操作组；第二行是阶段名和引用名。
+     不用弹性换行：宽度不够时按钮组会掉到第二行，挤在阶段名前面 */
+  .phase {
+    scroll-margin-top: 58px;
+  }
+  .phase > header {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: 6px 8px;
+  }
+  .phase > header .spacer {
+    display: none;
+  }
+  .phase > header .fold,
+  .phase > header > .pill,
+  .phase > header .ptype,
+  .phase > header .acts {
+    grid-row: 1;
+  }
+  .phase > header .fold {
+    grid-column: 1;
+  }
+  .phase > header > .pill {
+    grid-column: 2;
+  }
+  .phase > header .ptype {
+    grid-column: 3;
+    min-width: 0;
+    max-width: 100%;
+    justify-self: start;
+  }
+  .phase > header .acts {
+    grid-column: 4;
+  }
+  .phase > header .ptitle {
+    grid-column: 1 / 4;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .phase > header code {
+    grid-column: 4;
+    grid-row: 2;
+    justify-self: end;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 折叠时整张卡就是一行：类型用文字代替下拉框，阶段名顶上 */
+  .phase.folded > header {
+    grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+  }
+  .phase.folded > header code {
+    display: none;
+  }
+  .phase.folded > header .ptype-label {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .phase.folded > header .ptitle {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .phase.folded > header .acts {
+    grid-column: 5;
+  }
+
+  /* 其余卡片头：输入框平分宽度 */
+  .card > header > input {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  .card > header .acts {
+    flex: 0 0 auto;
+  }
+  .wide-only {
+    display: none;
+  }
+  .row > label,
+  .pair > label {
+    min-width: 64px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-grid > span {
+    grid-column: 1 / -1;
+  }
+  .btn-grid .btn {
+    white-space: normal;
+  }
+  /* 字段行：名字 | 类型 | 删除，说明独占下一行 */
+  .field-row {
+    grid-template-columns: minmax(0, 1fr) auto 34px;
+  }
+  .field-row > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .field-row > :nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  table.list th,
+  table.list td {
+    padding: 6px;
+  }
+  /* 提示从顶部出现：底部被停靠栏占着 */
+  #toast {
+    top: 56px;
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+  }
+  #toast .t {
+    text-align: center;
+  }
+}
+@media (max-width: 400px) {
+  /* 折叠的阶段卡片：一行放不下类型文字，让位给阶段名 */
+  .phase.folded .ptype-label {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .design-bar .pill {
+    display: none;
+  }
+}

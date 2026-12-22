@@ -1,0 +1,21 @@
+{
+  "name": "workflow-studio",
+  "version": "0.1.1",
+  "description": "Visual designer and queue runner for ZCode dynamic workflows: a local web page to compose agent teams and stage flows, an MCP server that hands queued runs to the session agent, live progress cards and cancellation.",
+  "description_i18n": {
+    "en": "Visual designer and queue runner for ZCode dynamic workflows: a local web page to compose agent teams and stage flows, an MCP server that hands queued runs to the session agent, live progress cards and cancellation.",
+    "zh-CN": "ZCode 工作流的可视化设计器与队列执行器：本地网页编排 agent 团队和阶段流程，MCP 服务器把排队的运行交给会话 agent，带实时进度卡片和取消。"
+  },
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills",
+  "commands": "./commands",
+  "mcpServers": {
+    "studio": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/studio.mjs"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "workflow-studio-gh",
+  "description": "workflow-studio 插件的 GitHub 发布市场：可视化工作流设计器与队列执行器。",
+  "owner": {
+    "name": "1213766561"
+  },
+  "plugins": [
+    {
+      "name": "workflow-studio",
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://raw.githubusercontent.com/1213766561/workflow-studio/main/workflow-studio.zip",
+        "sha256": "73159e8f45b8880655d75371f4c13e8aaeddf9b3fa10e26353362dc1a9bc1954",
+        "path": "workflow-studio"
+      },
+      "version": "0.1.2",
+      "description": "Visual designer and queue runner for ZCode dynamic workflows.",
+      "category": "developer-tools"
+    }
+  ]
+}

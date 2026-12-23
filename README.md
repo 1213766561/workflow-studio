@@ -44,3 +44,13 @@ selftest/         自测套件（node selftest/run.mjs）
 ## 相关插件
 
 [antigravity2zcode](https://github.com/1213766561/antigravity2zcode) —— 把 Google Antigravity CLI 的模型接进 ZCode，工作台里可以直接给角色选 agy 的模型。
+
+## 安装（ZCode 手机版 / 插件市场）
+
+插件市场 → 添加 → 粘贴这个地址：
+
+```
+https://raw.githubusercontent.com/1213766561/workflow-studio/main/marketplace.json
+```
+
+添加市场后刷新，即可安装 / 更新 workflow-studio（zip 与 sha256 随每次发版更新）。

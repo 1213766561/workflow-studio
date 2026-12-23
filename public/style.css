@@ -1038,3 +1038,52 @@ details.args summary {
     display: none;
   }
 }
+
+/* ─────── 自绘下拉（dropdown.js）：WebView 弹不出原生 <select> 选择框 ─────── */
+.sd-pop {
+  position: fixed;
+  z-index: 999;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  padding: 4px;
+  max-height: 60vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sd-group {
+  padding: 7px 10px 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sd-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sd-opt:active {
+  background: var(--accent-soft);
+}
+.sd-opt[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.sd-cur {
+  color: var(--accent);
+  font-weight: 600;
+}
+.sd-check {
+  color: var(--accent);
+  margin-left: 12px;
+}
